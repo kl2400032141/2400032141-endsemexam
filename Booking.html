@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    const EventCard = React.memo(function ({ title, onBook }) {
+      console.log("Child Rendered:", title);
+      return (
+        <div style={{border:"1px solid black", padding:"10px", margin:"8px"}}>
+          <h4>{title}</h4>
+          <button onClick={() => onBook(title)}>Book</button>
+        </div>
+      );
+    });
+
+    function App() {
+      const [message, setMessage] = React.useState("");
+
+      const handleBook = React.useCallback((name) => {
+        console.log("Booked:", name);
+        setMessage("Event Booked!");
+      }, []);
+
+      return (
+        <>
+          <EventCard title="Tech Event" onBook={handleBook} />
+          <EventCard title="Music Show" onBook={handleBook} />
+
+          <h3>{message}</h3>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+  </script>
+</body>
+</html>
